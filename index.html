@@ -40,30 +40,6 @@
       <h3 style="margin:0 0 10px;font-size:0.85rem;color:var(--text-secondary)">Games played by season</h3>
       <div class="chart-wrap"><svg id="season-chart" class="chart"></svg></div>
     </div>
-    <br>
-    <div class="card">
-      <h3 style="margin:0 0 10px;font-size:0.85rem;color:var(--text-secondary)">Games played by location <span class="muted" id="location-chart-note" style="font-weight:400"></span></h3>
-      <div class="chart-wrap"><svg id="location-chart" class="chart"></svg></div>
-    </div>
-    <br>
-    <div class="card">
-      <h3 style="margin:0 0 10px;font-size:0.85rem;color:var(--text-secondary)">Attendance by location <span class="muted" id="location-attendance-note" style="font-weight:400"></span></h3>
-      <p class="muted" style="margin:0 0 10px;font-size:0.8rem">Attendance = different players who played at least one game that club night (tournaments not included).</p>
-      <div class="table-scroll">
-        <table id="location-attendance-table">
-          <thead>
-            <tr>
-              <th class="name-cell" data-key="loc">Location</th>
-              <th class="sorted" data-key="nights">Club nights</th>
-              <th data-key="avg">Avg attendance</th>
-              <th data-key="max">Max</th>
-              <th data-key="min">Min</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
   </section>
 
   <section id="leaderboard">
@@ -102,6 +78,34 @@
         </thead>
         <tbody></tbody>
       </table>
+    </div>
+  </section>
+
+  <section id="locations">
+    <h2>Locations</h2>
+    <p class="section-sub">Where the club has played and how many people showed up.</p>
+    <div class="card">
+      <h3 style="margin:0 0 10px;font-size:0.85rem;color:var(--text-secondary)">Games played by location <span class="muted" id="location-chart-note" style="font-weight:400"></span></h3>
+      <div class="chart-wrap"><svg id="location-chart" class="chart"></svg></div>
+    </div>
+    <br>
+    <div class="card">
+      <h3 style="margin:0 0 10px;font-size:0.85rem;color:var(--text-secondary)">Attendance by location <span class="muted" id="location-attendance-note" style="font-weight:400"></span></h3>
+      <p class="muted" style="margin:0 0 10px;font-size:0.8rem">Attendance = different players who played at least one game that club night (tournaments not included).</p>
+      <div class="table-scroll">
+        <table id="location-attendance-table">
+          <thead>
+            <tr>
+              <th class="name-cell" data-key="loc">Location</th>
+              <th class="sorted" data-key="nights">Club nights</th>
+              <th data-key="avg">Avg attendance</th>
+              <th data-key="max">Max</th>
+              <th data-key="min">Min</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
