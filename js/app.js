@@ -363,6 +363,51 @@
   const ROLLING_WINDOWS = [10, 15, 25];
   const DEFAULT_ROLLING_WINDOW = 15;
 
+  // ---------- attendance ----------
+  // A club night is any date with at least one non-tournament game (Mon/Tue
+  // make-up nights included). Playing one game that night counts as attending.
+  // A player is "active" in a season after this many non-tournament games
+  // (J-Term is only a few nights long, so one game is enough there).
+  const ACTIVE_SEASON_MIN_GAMES = 3;
+  const ACTIVE_JTERM_MIN_GAMES = 1;
+  const activeThreshold = (season) => (season.startsWith("J-Term") ? ACTIVE_JTERM_MIN_GAMES : ACTIVE_SEASON_MIN_GAMES);
+
+  // season -> Set of club-night date strings
+  function clubNightsBySeason(games) {
+    const m = new Map();
+    for (const g of games) {
+      if (g.tournament) continue;
+      if (!m.has(g.season)) m.set(g.season, new Set());
+      m.get(g.season).add(g.date);
+    }
+    return m;
+  }
+
+  // per-season rows plus overall and active-season totals for one player
+  function computeAttendance(name, games, nightsBySeason) {
+    const attended = new Map(), gamesIn = new Map(); // season -> Set(dates) / count
+    for (const g of games) {
+      if (g.tournament || !(g.pair1.includes(name) || g.pair2.includes(name))) continue;
+      if (!attended.has(g.season)) attended.set(g.season, new Set());
+      attended.get(g.season).add(g.date);
+      gamesIn.set(g.season, (gamesIn.get(g.season) || 0) + 1);
+    }
+    const seasons = [...nightsBySeason.keys()].sort((a, b) => seasonSortKey(a) - seasonSortKey(b));
+    const rows = seasons.map((season) => {
+      const nights = nightsBySeason.get(season).size;
+      const went = attended.has(season) ? attended.get(season).size : 0;
+      const played = gamesIn.get(season) || 0;
+      return { season, nights, went, games: played, rate: went / nights, active: played >= activeThreshold(season) };
+    });
+    const sum = (rs, k) => rs.reduce((t, r) => t + r[k], 0);
+    const activeRows = rows.filter((r) => r.active);
+    return {
+      rows,
+      overall: { went: sum(rows, "went"), nights: sum(rows, "nights") },
+      active: { went: sum(activeRows, "went"), nights: sum(activeRows, "nights"), seasons: activeRows.length },
+    };
+  }
+
   // 95% Wilson score interval for a win rate
   function wilson(wins, n) {
     const z = 1.96, p = wins / n;
@@ -756,6 +801,7 @@
     select.innerHTML = names.map((n) => `<option value="${n}">${n}</option>`).join("");
 
     let rollWindow = DEFAULT_ROLLING_WINDOW;
+    const nightsBySeason = clubNightsBySeason(games);
 
     // record-by-location table; sort state lives here so it survives re-renders
     let locSortKey = "games", locSortDir = -1;
@@ -853,6 +899,44 @@
       let cum = 0;
       const points = p.history.map((h) => { cum += h.diff; return { date: h.date, y: cum, gameDiff: h.diff }; });
 
+      // attendance
+      const att = computeAttendance(name, games, nightsBySeason);
+      const rateOf = (t) => (t.nights ? fmtPct(t.went / t.nights) : "—");
+      const attendanceCard = `
+        <div class="card" style="margin-bottom:16px">
+          <h3 style="margin:0 0 10px;font-size:0.85rem;color:var(--text-secondary)">Attendance <span class="muted" style="font-weight:400">(a club night counts if they played at least one game · tournaments not included)</span></h3>
+          <div class="tiles">
+            <div class="tile"><div class="tile-label">Overall attendance</div><div class="tile-value">${rateOf(att.overall)}</div><div class="tile-sub">${att.overall.went} / ${att.overall.nights} club nights</div></div>
+            <div class="tile"><div class="tile-label">Active-season attendance</div><div class="tile-value">${rateOf(att.active)}</div><div class="tile-sub">${att.active.seasons ? `${att.active.went} / ${att.active.nights} nights in active seasons` : "No active seasons yet"}</div></div>
+            <div class="tile"><div class="tile-label">Active seasons</div><div class="tile-value">${att.active.seasons} of ${att.rows.length}</div><div class="tile-sub">${ACTIVE_SEASON_MIN_GAMES}+ games (${ACTIVE_JTERM_MIN_GAMES}+ in J-Term)</div></div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th class="name-cell">Season</th>
+                  <th>Nights attended</th>
+                  <th>Club nights</th>
+                  <th>Attendance</th>
+                  <th>Games</th>
+                  <th>Active?</th>
+                </tr>
+              </thead>
+              <tbody>${att.rows.map((r) => `
+                <tr class="${r.active ? "" : "row-dim"}">
+                  <td class="name-cell">${r.season}</td>
+                  <td>${r.went}</td>
+                  <td>${r.nights}</td>
+                  <td>${fmtPct(r.rate)}</td>
+                  <td>${r.games}</td>
+                  <td>${r.active ? "Yes" : "No"}</td>
+                </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="margin:8px 0 0;font-size:0.8rem">Faded rows are seasons where they weren't active; those nights don't count toward active-season attendance.</p>
+        </div>`;
+
       content.innerHTML = `
         <div class="tiles">
           <div class="tile"><div class="tile-label">Record</div><div class="tile-value">${p.wins}-${p.losses}</div><div class="tile-sub">${p.games} games</div></div>
@@ -860,6 +944,7 @@
           <div class="tile"><div class="tile-label">Avg point diff</div><div class="tile-value">${fmtSigned(avgDiff)}</div></div>
           <div class="tile"><div class="tile-label">Total point diff</div><div class="tile-value">${fmtSignedInt(p.diffSum)}</div></div>
         </div>
+        ${attendanceCard}
         ${enoughForProgress ? `
         <div class="card" style="margin-bottom:16px">
           <div class="card-head">
