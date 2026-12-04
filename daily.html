@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Euchster — The Euchre Book</title>
+<meta name="description" content="Guess the mystery Quad Cities Euchre Club member from their stats. A new puzzle every day.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🃏</text></svg>">
+<link rel="stylesheet" href="css/style.css?v=7">
+<!-- Seasonal theme (css/themes/). Delete this line to go back to the default look. -->
+<link rel="stylesheet" href="css/themes/christmas.css?v=1">
+</head>
+<body data-page="daily">
+
+<header class="site-header">
+  <div class="wrap">
+    <div>
+      <h1>The Euchre Book</h1>
+      <p>Match history &amp; stats for the Quad Cities Euchre Club</p>
+      <nav class="tabs">
+        <a href="index.html">Overview &amp; Leaderboard</a>
+        <a href="teammates.html">Teammates</a>
+        <a href="profile.html">Player Profile</a>
+        <a href="games.html">Game Log</a>
+        <a href="daily.html" aria-current="page">The Daily Euchster</a>
+      </nav>
+    </div>
+    <button id="theme-toggle" type="button" aria-label="Toggle dark mode">Toggle theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="daily">
+    <h2>The Daily Euchster</h2>
+    <p class="section-sub">Guess the mystery Euchster in <span class="dg-max">6</span> tries. New player every day at midnight.</p>
+
+    <details class="card dg-help" id="dg-help">
+      <summary>How to play</summary>
+      <div class="dg-help-body">
+        <p>Type any club member with 5+ games and pick them from the list. Each guess shows how that player's stats compare to today's mystery player:</p>
+        <ul class="dg-legend">
+          <li><span class="dg-cell dg-hit dg-swatch">✓</span> Match</li>
+          <li><span class="dg-cell dg-near dg-swatch">~</span> Close</li>
+          <li><span class="dg-cell dg-miss dg-swatch">▲</span> The mystery player's number is higher (debuted later)</li>
+          <li><span class="dg-cell dg-miss dg-swatch">▼</span> The mystery player's number is lower (debuted earlier)</li>
+        </ul>
+        <table class="dg-rules">
+          <tbody>
+            <tr><th>Games</th><td>Regular games played. Close = within 15.</td></tr>
+            <tr><th>Win %</th><td>Match = within 1 point. Close = within 5 points.</td></tr>
+            <tr><th>Nights</th><td>Club nights attended. Close = within 5.</td></tr>
+            <tr><th>Debut</th><td>Season of their first game. Close = one season off.</td></tr>
+            <tr><th>Point diff.</th><td>Total points scored minus points allowed across all their games. Close = within 10.</td></tr>
+            <tr><th>Top partner</th><td>Who they've partnered with most (if tied, any of them count). Close = one of the mystery player's top 3 partners.</td></tr>
+          </tbody>
+        </table>
+        <p class="muted">Stats count regular club nights only; tournament games aren't included. You get <span class="dg-max">6</span> guesses. Share your result in the group chat when you're done!</p>
+      </div>
+    </details>
+
+    <div class="card" id="dg-game">
+      <div class="card-head">
+        <div>
+          <h3 class="dg-title" id="dg-title">Loading…</h3>
+          <div class="muted dg-date" id="dg-date"></div>
+        </div>
+        <span class="pill" id="dg-count"></span>
+      </div>
+      <div class="dg-input-wrap" id="dg-input-wrap">
+        <input type="text" id="dg-input" placeholder="Type a player's name…" autocomplete="off" autocapitalize="words" spellcheck="false"
+               role="combobox" aria-autocomplete="list" aria-controls="dg-suggest" aria-label="Guess a player">
+        <button type="button" class="dg-btn" id="dg-submit">Guess</button>
+        <ul id="dg-suggest" class="dg-suggest" role="listbox" hidden></ul>
+      </div>
+      <p class="dg-msg" id="dg-msg" role="status"></p>
+      <div class="dg-board" id="dg-board"></div>
+    </div>
+
+    <div id="dg-result"></div>
+  </section>
+
+  <footer>
+    Data sourced from the club's Euchre_Book spreadsheet · <span id="footer-count">…</span> recorded games since September 2024.
+  </footer>
+
+</main>
+
+<script src="js/app.js?v=8"></script>
+<script src="js/daily.js?v=3"></script>
+</body>
+</html>

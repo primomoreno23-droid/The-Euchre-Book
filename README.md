@@ -51,6 +51,21 @@ games also get `tournament` (the sheet name) and `round` (a number, or
 "Semi-Final" / "Final"). `games.json` is fully regenerated each run, so make
 corrections in the spreadsheet, not in the JSON.
 
+### The Daily Euchster (daily guessing game)
+
+`daily.html` is a daily puzzle: guess the mystery club member in 6 tries from
+stat clues (games, win %, nights attended, debut season, total point
+differential, top partner). Clues are computed in `js/daily.js` from `games.json`, regular
+club nights only. Each day's answer comes from `data/daily.json`, which
+`build_data.py` tops up automatically (or run `python scripts/build_daily.py`).
+Past days and tomorrow are never changed, the schedule is kept 60 days ahead,
+and every player with 5+ games comes up once before anyone repeats. Streaks
+and stats are saved in each visitor's browser.
+
+To change the number of guesses, edit `MAX_GUESSES` in `js/daily.js`. If you
+change the 5-game pool minimum, change it in both `js/daily.js` and
+`scripts/build_daily.py`.
+
 ### Updating the photo banner
 
 The rotating banner at the top of the Overview & Leaderboard page shows the

@@ -145,5 +145,9 @@ def main():
         json.dump(games, f, indent=1)
     print(f"Wrote {len(games)} games to {OUT} ({total_skipped} rows skipped)")
 
+    # keep The Daily Euchster answer schedule topped up
+    import build_daily
+    build_daily.main()
+
 if __name__ == "__main__":
     main()
