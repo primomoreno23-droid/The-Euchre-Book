@@ -360,6 +360,7 @@
   const MIN_GAMES_FOR_PROGRESS = 10;   // below this, trend charts are mostly noise
   const MIN_GAMES_FOR_SEASON = 8;      // seasons with fewer games are dimmed
   const MIN_GAMES_FOR_LOCATION = 3;    // location rows with fewer games are dimmed
+  const MIN_NIGHTS_FOR_LOCATION = 3;   // attendance-by-location rows with fewer club nights are dimmed
   const ROLLING_WINDOWS = [10, 15, 25];
   const DEFAULT_ROLLING_WINDOW = 15;
 
@@ -381,6 +382,34 @@
       m.get(g.season).add(g.date);
     }
     return m;
+  }
+
+  // one entry per club night: { date, dateObj, location, count } where count is
+  // the number of distinct players in that night's non-tournament games
+  function clubNightTurnout(games) {
+    const m = new Map();
+    for (const g of games) {
+      if (g.tournament) continue;
+      if (!m.has(g.date)) m.set(g.date, { date: g.date, dateObj: g.dateObj, location: g.location || null, players: new Set() });
+      const n = m.get(g.date);
+      if (!n.location && g.location) n.location = g.location;
+      for (const p of [...g.pair1, ...g.pair2]) n.players.add(p);
+    }
+    return [...m.values()].map(({ players, ...n }) => ({ ...n, count: players.size }));
+  }
+
+  // per-location turnout rows; nights without a location are left out
+  function attendanceByLocation(nights) {
+    const m = new Map();
+    for (const n of nights) {
+      if (!n.location) continue;
+      const s = m.get(n.location) || { loc: n.location, nights: 0, total: 0, max: null, min: null };
+      s.nights++; s.total += n.count;
+      if (!s.max || n.count > s.max.count) s.max = n;
+      if (!s.min || n.count < s.min.count) s.min = n;
+      m.set(n.location, s);
+    }
+    return [...m.values()].map((s) => ({ ...s, avg: s.total / s.nights }));
   }
 
   // per-season rows plus overall and active-season totals for one player
@@ -624,6 +653,8 @@
     const dates = games.map((g) => g.dateObj);
     const minDate = new Date(Math.min(...dates)), maxDate = new Date(Math.max(...dates));
     const seasons = seasonCounts.size;
+    const nights = clubNightTurnout(games);
+    const avgTurnout = nights.reduce((s, n) => s + n.count, 0) / nights.length;
 
     const tileData = [
       { label: "Total games", value: totalGames.toLocaleString() },
@@ -631,10 +662,11 @@
       { label: "Avg. margin of victory", value: avgMargin.toFixed(1) + " pts" },
       { label: "Seasons on record", value: String(seasons) },
       { label: "Locations played", value: String(locationCounts(games).length) },
+      { label: "Avg. attendance", value: avgTurnout.toFixed(1), sub: `players per club night (${nights.length} nights)` },
       { label: "Date range", value: fmtDate(minDate) + " – " + fmtDate(maxDate), small: true },
     ];
     tiles.innerHTML = tileData.map((t) =>
-      `<div class="tile"><div class="tile-label">${t.label}</div><div class="tile-value" style="${t.small ? "font-size:1.05rem" : ""}">${t.value}</div></div>`
+      `<div class="tile"><div class="tile-label">${t.label}</div><div class="tile-value" style="${t.small ? "font-size:1.05rem" : ""}">${t.value}</div>${t.sub ? `<div class="tile-sub">${t.sub}</div>` : ""}</div>`
     ).join("");
 
     const seasonData = [...seasonCounts.entries()]
@@ -651,6 +683,37 @@
     const locSvg = document.getElementById("location-chart");
     drawHorizontalBarChart(locSvg, locData, { valueFmt: (v) => `${v} games` });
     window.addEventListener("resize", debounce(() => drawHorizontalBarChart(locSvg, locData, { valueFmt: (v) => `${v} games` }), 150));
+
+    // attendance by location
+    const attRows = attendanceByLocation(nights);
+    const noLocNights = nights.filter((n) => !n.location).length;
+    const attNote = document.getElementById("location-attendance-note");
+    if (attNote) {
+      const bits = ["click a column to sort", `faded = under ${MIN_NIGHTS_FOR_LOCATION} nights`];
+      if (noLocNights) bits.push(`${noLocNights} night${noLocNights === 1 ? "" : "s"} with no recorded location not included`);
+      attNote.textContent = `(${bits.join(" · ")})`;
+    }
+    const attTable = document.getElementById("location-attendance-table");
+    if (attTable) {
+      const turnoutCell = (n) => `${n.count}<div class="round-label">${fmtDate(n.dateObj)}</div>`;
+      wireSortableTable(attTable, () => [...attRows], [
+        { key: "nights", sort: (r) => r.nights * 1000 + r.avg },
+        { key: "loc", sort: (r) => r.loc.toLowerCase() },
+        { key: "avg", sort: (r) => r.avg },
+        { key: "max", sort: (r) => r.max.count },
+        { key: "min", sort: (r) => r.min.count },
+      ], (r) => {
+        const tr = document.createElement("tr");
+        if (r.nights < MIN_NIGHTS_FOR_LOCATION) tr.className = "row-dim";
+        tr.innerHTML = `
+          <td class="name-cell">${r.loc}</td>
+          <td>${r.nights}</td>
+          <td>${r.avg.toFixed(1)}</td>
+          <td>${turnoutCell(r.max)}</td>
+          <td>${turnoutCell(r.min)}</td>`;
+        return tr;
+      })();
+    }
   }
 
   function debounce(fn, ms) {
