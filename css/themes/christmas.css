@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Seasonal theme: Christmas (pine, holly red, gold + a little snow)
+
+   Layered on top of css/style.css. It only overrides the color tokens and
+   adds decorations; no layout lives here. To turn it off, delete the
+   <link ... css/themes/christmas.css> line in each HTML page
+   (index, teammates, profile, games). To swap seasons, add a new file in
+   css/themes/ that defines the same tokens and point those links at it.
+
+   Every token is redefined in light AND dark mode. That's required: this
+   file's light-mode :root block loads after the base dark-mode block, so
+   leaving a token out of the dark blocks below would leak light colors
+   into dark mode.
+
+   Color roles: --series-1 (bars, lines, active tabs) is pine green and
+   --series-8 (negative values) is holly red, so charts still read
+   green = up, red = down.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --surface-1:      #fdfcf8;   /* fresh snow */
+  --surface-2:      #f1f4ef;   /* frosted pine */
+  --text-primary:   #14251b;   /* deep evergreen */
+  --text-secondary: #3d5245;
+  --text-muted:     #6f8175;
+  --gridline:       #dfe7e0;
+  --baseline:       #b5c4b8;
+  --border:         rgba(20,60,35,0.14);
+  --series-1:       #1f6b45;   /* pine */
+  --series-1-wash:  rgba(31,107,69,0.10);
+  --series-8:       #b3202f;   /* holly red, negative values */
+  --good:           #2a7d3c;   /* holly leaf */
+  --card-shadow:    0 1px 3px rgba(20,60,35,0.08);
+
+  /* theme-only tokens */
+  --xm-gold:        #c99a2e;
+  --xm-red:         #b3202f;
+  --xm-header-bg:   linear-gradient(180deg, #eef4ee 0%, #fdfcf8 100%);
+  --xm-snow-opacity: 0.22;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-1:      #10201a;
+    --surface-2:      #09140f;
+    --text-primary:   #f3f7f2;
+    --text-secondary: #c3d3c7;
+    --text-muted:     #8aa093;
+    --gridline:       #1f3329;
+    --baseline:       #2f4a3c;
+    --border:         rgba(210,240,220,0.12);
+    --series-1:       #3f9e64;
+    --series-1-wash:  rgba(63,158,100,0.16);
+    --series-8:       #e5535f;
+    --good:           #6cc483;
+    --card-shadow:    0 1px 2px rgba(0,0,0,0.45);
+    --xm-gold:        #e6bc55;
+    --xm-red:         #e5535f;
+    --xm-header-bg:   linear-gradient(180deg, #16291f 0%, #10201a 100%);
+    --xm-snow-opacity: 0.30;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-1:      #10201a;
+  --surface-2:      #09140f;
+  --text-primary:   #f3f7f2;
+  --text-secondary: #c3d3c7;
+  --text-muted:     #8aa093;
+  --gridline:       #1f3329;
+  --baseline:       #2f4a3c;
+  --border:         rgba(210,240,220,0.12);
+  --series-1:       #3f9e64;
+  --series-1-wash:  rgba(63,158,100,0.16);
+  --series-8:       #e5535f;
+  --good:           #6cc483;
+  --card-shadow:    0 1px 2px rgba(0,0,0,0.45);
+  --xm-gold:        #e6bc55;
+  --xm-red:         #e5535f;
+  --xm-header-bg:   linear-gradient(180deg, #16291f 0%, #10201a 100%);
+  --xm-snow-opacity: 0.30;
+}
+
+/* ---- Header: frosty gradient, scattered snowflakes, candy-cane stripe --- */
+header.site-header {
+  position: relative;
+  background: var(--xm-header-bg);
+  border-bottom: 0;
+  overflow: hidden;
+}
+/* faint snowflakes across the header (decorative only) */
+header.site-header::before {
+  content: "❄        ❅            ❆      ❄          ❅            ❆     ❄";
+  position: absolute;
+  inset: 8px 0 auto 0;
+  white-space: pre;
+  font-size: 1.5rem;
+  letter-spacing: 0.4em;
+  text-align: right;
+  color: var(--series-1);
+  opacity: var(--xm-snow-opacity);
+  pointer-events: none;
+}
+/* red-and-white candy-cane stripe along the bottom */
+header.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 5px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--xm-red) 0 8px,
+    #ffffff 8px 16px
+  );
+}
+.site-header .wrap { position: relative; } /* sit above the snowflakes */
+.site-header h1::after {
+  content: " ";
+  font-size: 0.9em;
+}
+
+/* ---- Small accents ----------------------------------------------------- */
+section h2 {
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--xm-gold);
+}
+.photo-banner { box-shadow: 0 0 0 3px var(--xm-gold), var(--card-shadow); }
+.pill-tourney { border-color: var(--xm-gold); }
+.champ-card { border-top-color: var(--xm-red); }
+
+footer::before {
+  content: "🎄 Merry Christmas from the QC Euchre Club 🎄";
+  display: block;
+  margin-bottom: 6px;
+  color: var(--xm-red);
+  font-weight: 600;
+}
