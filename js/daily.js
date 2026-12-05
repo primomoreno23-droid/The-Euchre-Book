@@ -17,7 +17,7 @@
     winPct: { hit: 1, near: 5 },     // percentage points
     nights: { hit: 0, near: 5 },
     debut:  { hit: 0, near: 1 },     // seasons
-    diff:   { hit: 0, near: 10 },    // total point differential
+    diff:   { hit: 0, near: 15 },    // total point differential
   };
 
   const $ = (id) => document.getElementById(id);
