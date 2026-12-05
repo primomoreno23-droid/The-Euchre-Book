@@ -75,7 +75,9 @@ photos listed in `js/banner.js`. To add one:
 2. Run `python scripts/build_photos.py`. It writes a resized copy to
    `visuals/web/` with all metadata (including phone GPS location) removed.
 3. Add `{ file: "<name>.jpg", caption: "..." }` to the `PHOTOS` list in
-   `js/banner.js`.
+   `js/banner.js`. The name must match the file in `visuals/web/` exactly.
+4. In `index.html`, bump the number in `js/banner.js?v=N`. Otherwise browsers
+   (yours and visitors') can keep using the cached old list.
 
 ### Name cleanup
 

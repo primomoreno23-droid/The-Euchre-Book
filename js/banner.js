@@ -5,15 +5,22 @@
   "use strict";
 
   const PHOTOS = [
+    { file: "goated-adam-miller-art.jpg", caption: "QC Euchre Club Art" },
     { file: "euchre-shirts.jpg",          caption: "Euchre Shirts" },
-    { file: "greece-euchre.jpg",          caption: "Greece Euchre" },
+    { file: "senior-euchre-shirts.jpg",   caption: "Senior Euchre Shirts" },
+    { file: "raccoon-motel.jpg",          caption: "Raccoon Motel" },
+    { file: "post-raccoon-motel.jpg",     caption: "Post Raccoon Motel" },
     { file: "raccoon-motel-winnings.jpg", caption: "Raccoon Motel Winnings" },
     { file: "early-euchre.jpg",           caption: "Early Euchre" },
     { file: "jamboree.jpg",               caption: "Jamboree" },
-    { file: "post-raccoon-motel.jpg",     caption: "Post Raccoon Motel" },
+    { file: "csl-euchre-row.jpg",         caption: "CSL Euchre Crew" },
+    { file: "euchre-with-frida.jpg",     caption: "Frida Euchre" },
+    { file: "csl-euchre.jpg",     caption: "CSL Euchre" },
     { file: "euchre-facepaint.jpg",       caption: "Euchre Facepaint" },
-    { file: "senior-euchre-shirts.jpg",   caption: "Senior Euchre Shirts" },
     { file: "radical-euchre.jpg",         caption: "Radical Euchre" },
+    { file: "greece-euchre.jpg",          caption: "Greece Euchre" },
+    { file: "acropolis-euchre.jpg",         caption: "Acropolis Euchre" },
+    { file: "boat-euchre.jpg",         caption: "Greece Boat Euchre" },
   ];
   const BASE = "visuals/web/";
   const INTERVAL_MS = 6000;
