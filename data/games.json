@@ -7534,5 +7534,181 @@
   ],
   "score1": 10,
   "score2": 7
+ },
+ {
+  "date": "2026-12-09",
+  "location": "Swenson",
+  "pair1": [
+   "Daniel",
+   "Allison"
+  ],
+  "pair2": [
+   "Bayley",
+   "Christian"
+  ],
+  "score1": 18,
+  "score2": 4,
+  "tournament": "End 2026 Season Tournament",
+  "round": 1
+ },
+ {
+  "date": "2026-12-09",
+  "location": "Swenson",
+  "pair1": [
+   "Kasey",
+   "Primo"
+  ],
+  "pair2": [
+   "Lukas",
+   "Josh"
+  ],
+  "score1": 16,
+  "score2": 12,
+  "tournament": "End 2026 Season Tournament",
+  "round": 1
+ },
+ {
+  "date": "2026-12-09",
+  "location": "Swenson",
+  "pair1": [
+   "Adam",
+   "AJ"
+  ],
+  "pair2": [
+   "Kate",
+   "Frida"
+  ],
+  "score1": 15,
+  "score2": 4,
+  "tournament": "End 2026 Season Tournament",
+  "round": 1
+ },
+ {
+  "date": "2026-12-09",
+  "location": "Swenson",
+  "pair1": [
+   "Christian",
+   "Bayley"
+  ],
+  "pair2": [
+   "Josh",
+   "Lukas"
+  ],
+  "score1": 10,
+  "score2": 3,
+  "tournament": "End 2026 Season Tournament",
+  "round": "Consolation 1"
+ },
+ {
+  "date": "2026-12-09",
+  "location": "Swenson",
+  "pair1": [
+   "AJ",
+   "Adam"
+  ],
+  "pair2": [
+   "Bayley",
+   "Christian"
+  ],
+  "score1": 11,
+  "score2": 6,
+  "tournament": "End 2026 Season Tournament",
+  "round": "Consolation  3"
+ },
+ {
+  "date": "2026-12-09",
+  "location": "Swenson",
+  "pair1": [
+   "Ben G.",
+   "Ben M."
+  ],
+  "pair2": [
+   "Christian",
+   "Bayley"
+  ],
+  "score1": 6,
+  "score2": 11,
+  "tournament": "End 2026 Season Tournament",
+  "round": "Consolation  2"
+ },
+ {
+  "date": "2026-12-09",
+  "location": "Swenson",
+  "pair1": [
+   "Ben G.",
+   "Ben M."
+  ],
+  "pair2": [
+   "Kate",
+   "Frida"
+  ],
+  "score1": 10,
+  "score2": 2,
+  "tournament": "End 2026 Season Tournament",
+  "round": "Consolation 1"
+ },
+ {
+  "date": "2026-12-09",
+  "location": "Swenson",
+  "pair1": [
+   "Daniel",
+   "Allison"
+  ],
+  "pair2": [
+   "AJ",
+   "Adam"
+  ],
+  "score1": 10,
+  "score2": 6,
+  "tournament": "End 2026 Season Tournament",
+  "round": "Consolation 4"
+ },
+ {
+  "date": "2026-12-09",
+  "location": "Swenson",
+  "pair1": [
+   "Adam",
+   "AJ"
+  ],
+  "pair2": [
+   "Kasey",
+   "Primo"
+  ],
+  "score1": 8,
+  "score2": 16,
+  "tournament": "End 2026 Season Tournament",
+  "round": 2
+ },
+ {
+  "date": "2026-12-09",
+  "location": "Swenson",
+  "pair1": [
+   "Daniel",
+   "Allison"
+  ],
+  "pair2": [
+   "Kasey",
+   "Primo"
+  ],
+  "score1": 7,
+  "score2": 16,
+  "tournament": "End 2026 Season Tournament",
+  "round": 3
+ },
+ {
+  "date": "2026-12-09",
+  "location": "Swenson",
+  "pair1": [
+   "Daniel",
+   "Allison"
+  ],
+  "pair2": [
+   "Kasey",
+   "Primo"
+  ],
+  "score1": 6,
+  "score2": 18,
+  "tournament": "End 2026 Season Tournament",
+  "round": "Final"
  }
 ]
